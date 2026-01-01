@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mood Snapshot</title>
+    <!-- Bootstrap CSS -->
+    <link href="/static/CSS/bootstrap.min.css" rel="stylesheet">
+    <!-- FullCalendar CSS -->
+    <link href="/static/CSS/fullcalendar.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container mt-4">
+      <h1 class="mb-4">Mood Snapshot</h1>
+      <!-- Calendar container (FullCalendar will render here) -->
+      <div id="calendar"></div>
+    </div>
+
+    <!-- Bootstrap Modal for adding/editing a mood entry -->
+    <div class="modal fade" id="moodModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Mood Entry</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <!-- Form content inside modal -->
+            <div class="mb-3">
+              <label for="moodSelect" class="form-label">Mood:</label>
+              <select id="moodSelect" class="form-select" required>
+                <option value="" disabled selected>Select mood...</option>
+                {{ range .Moods }}
+                  <option value="{{ .Name }}">{{ .Emoji }} {{ .Name }}</option>
+                {{ end }}
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="noteInput" class="form-label">Note (optional):</label>
+              <textarea id="noteInput" class="form-control" rows="3"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="deleteBtn" class="btn btn-danger" style="display:none;">Delete</button>
+            <button type="button" id="saveBtn" class="btn btn-primary">Save</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS includes (Bootstrap Bundle, FullCalendar, and our app script) -->
+    <script src="/static/JS/bootstrap.bundle.min.js"></script>
+    <script src="/static/JS/fullcalendar.min.js"></script>
+    <script src="/static/JS/app.js"></script>
+  </body>
+</html>
